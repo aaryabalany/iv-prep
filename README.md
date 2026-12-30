@@ -12,6 +12,10 @@ IV Prep is a Java interview practice app. Write code, run it against test cases,
 
 [![IV Prep showing Two Sum, an interactive array, the Java editor and all four cases passing](demo/workspace.png)](https://iv-prep.square-brace-7160.chatgpt.site/)
 
+## Why I built IV Prep
+
+Before a trip to India, I wanted to keep practicing for interviews even when Wi-Fi or mobile data was unreliable. I built the local version so I could download the tools and exercises ahead of time, then write Java, run tests and save my progress offline. I later added the browser demo so anyone could try it without setting up Docker.
+
 ## How it works
 
 I built two ways to run the same [lesson catalog](problems). Both use the Java harness, starter code, hints and test inputs defined alongside each problem.
