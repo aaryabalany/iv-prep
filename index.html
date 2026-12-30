@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IV Prep · Java interview practice</title>
+    <meta
+      name="description"
+      content="Edit Java, run real test cases and explore worked solutions in your browser. An interview practice app by Aarya Balany."
+    />
+    <meta name="theme-color" content="#4c46d8" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"><img src="./mark.svg" alt="" width="36" height="36" />IV Prep</a>
+        <span class="strap">Java interview practice</span>
+        <button id="library" class="push" data-icon="list" aria-haspopup="dialog">
+          Lessons<span id="progress"></span>
+        </button>
+        <a
+          class="source"
+          href="https://github.com/aaryabalany/iv-prep"
+          target="_blank"
+          rel="noopener"
+          >GitHub <i data-icon="external"></i
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript>Turn on JavaScript to load the practice editor and run Java.</noscript>
+      <div class="heading">
+        <div>
+          <div class="eyebrow" id="category"></div>
+          <div class="title">
+            <h1></h1>
+            <span id="level"></span>
+          </div>
+        </div>
+        <div class="nav">
+          <button id="prev" data-icon="left" aria-label="Previous lesson"></button>
+          <button id="next" aria-label="Next lesson">
+            <span>Next lesson</span><i data-icon="right"></i>
+          </button>
+        </div>
+      </div>
+      <div class="workbench">
+        <section class="panel study" aria-label="Study material">
+          <nav aria-label="Lesson sections">
+            <button data-tab="problem" data-icon="book">Problem</button>
+            <button data-tab="hints" data-icon="hint">Hints</button>
+            <button data-tab="notes" data-icon="notes">Notes</button>
+            <button data-tab="solution" data-icon="code">Solution</button>
+          </nav>
+          <div id="problem" class="pane prose"></div>
+          <div id="hints" class="pane"></div>
+          <div id="notes" class="pane">
+            <h2>My notes</h2>
+            <textarea
+              id="note"
+              aria-label="My notes"
+              placeholder="Jot down your approach or a tricky edge case…"
+            ></textarea>
+            <small class="storage">Saved in this browser.</small>
+          </div>
+          <div id="solution" class="pane prose"></div>
+        </section>
+        <section id="practice" aria-label="Java workspace">
+          <section class="panel editor">
+            <div class="tools">
+              <span class="file" data-icon="java">Java</span>
+              <div class="toggle" aria-label="Editor mode">
+                <button data-mode="example">Example</button>
+                <button data-mode="template">Your code</button>
+              </div>
+              <button
+                id="reset"
+                data-icon="reset"
+                title="Reset this editor"
+                aria-label="Reset this editor"
+              ></button>
+              <button id="run" class="push"></button>
+            </div>
+            <div id="code"></div>
+            <div class="status">
+              <span class="dot"></span><span id="prompt"></span>
+              <span class="push keys"><kbd id="hotkey"></kbd> <kbd>Enter</kbd></span>
+            </div>
+          </section>
+          <section id="results" class="panel">
+            <div class="result-head">
+              <h2 data-icon="terminal">Test cases</h2>
+              <span class="push" id="verdict" role="status"></span>
+            </div>
+            <pre id="error" hidden></pre>
+            <div id="cases"></div>
+            <div id="details"></div>
+          </section>
+        </section>
+        <section class="panel review" id="review" hidden>
+          <div class="eyebrow">Self-review</div>
+          <h2>Explain your approach</h2>
+          <p id="question"></p>
+          <textarea
+            id="answer"
+            aria-label="Your answer"
+            placeholder="Write your answer here…"
+          ></textarea>
+          <small class="storage">Saved in this browser.</small>
+          <button id="compare" data-icon="book">Compare with solution</button>
+          <div class="prose" id="reference" hidden></div>
+        </section>
+      </div>
+      <footer>
+        <span>Built by <a href="https://github.com/aaryabalany">Aarya Balany</a></span>
+        <span>Code runs in your browser <b>·</b> <a href="./credits.txt">Credits</a></span>
+      </footer>
+    </main>
+    <dialog aria-label="Lesson list">
+      <div class="dialog-head">
+        <h2>Practice library</h2>
+        <button id="close" class="push" data-icon="close" aria-label="Close lessons"></button>
+      </div>
+      <p>13 Java exercises · 2 self-reviews</p>
+      <div id="list"></div>
+    </dialog>
+  </body>
+</html>
