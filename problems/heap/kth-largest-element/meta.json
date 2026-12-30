@@ -1,0 +1,24 @@
+{
+  "id": "kth-largest-element",
+  "title": "Kth Largest Element in an Array",
+  "difficulty": "Medium",
+  "category": "heap",
+  "tags": ["array", "divide-and-conquer", "heap", "quickselect"],
+  "companies": [],
+  "template": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        // your code here\n    }\n}",
+  "hints": [
+    "A min-heap of size k always holds the k largest elements seen so far. The root is the kth largest.",
+    "Add each element; if the heap exceeds size k, poll (remove) the minimum. At the end, the root is the answer.",
+    "Java's PriorityQueue is a min-heap by default. Use offer() to add and poll() to remove the smallest."
+  ],
+  "editorial": "## Approach 1: Min-Heap of Size k\n\nMaintain a min-heap of size k. The root is always the kth largest seen so far.\n\n```java\nPriorityQueue<Integer> heap = new PriorityQueue<>();\nfor (int num : nums) {\n    heap.offer(num);\n    if (heap.size() > k) heap.poll();\n}\nreturn heap.peek();\n```\n\n**Time:** O(n log k) · **Space:** O(k)\n\n## Approach 2: QuickSelect — O(n) average\n\nPartition the array around a pivot (like quicksort). Recurse only on the side that contains the kth largest index. Average O(n), worst O(n²).",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int k = sc.nextInt();\n        Solution sol = new Solution();\n        System.out.println(sol.findKthLargest(nums, k));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "6\n3 2 1 5 6 4\n2", "expectedOutput": "5", "label": "nums=[3,2,1,5,6,4], k=2" },
+    { "stdin": "9\n3 2 3 1 2 4 5 5 6\n4", "expectedOutput": "4", "label": "nums=[3,2,3,1,2,4,5,5,6], k=4" }
+  ],
+  "hiddenTests": [
+    { "stdin": "1\n1\n1", "expectedOutput": "1" },
+    { "stdin": "3\n99 98 97\n3", "expectedOutput": "97" }
+  ]
+}

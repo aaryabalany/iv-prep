@@ -1,0 +1,25 @@
+{
+  "id": "longest-substring-without-repeating",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "category": "sliding-window",
+  "tags": ["hash-table", "string", "sliding-window"],
+  "companies": [],
+  "template": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // your code here\n    }\n}",
+  "hints": [
+    "Use a sliding window with two pointers (left and right).",
+    "Use a HashMap or Set to track characters currently in the window.",
+    "When you see a duplicate character, shrink the window from the left until the duplicate is removed, then expand right."
+  ],
+  "editorial": "## Approach: Sliding Window with HashMap\n\nMaintain a window `[left, right]`. Use a `HashMap<Character, Integer>` that maps each character to its most recent index. When we encounter a character already in the map *within* our window, move `left` past the previous occurrence.\n\n```java\nMap<Character, Integer> map = new HashMap<>();\nint max = 0, left = 0;\nfor (int right = 0; right < s.length(); right++) {\n    char c = s.charAt(right);\n    if (map.containsKey(c) && map.get(c) >= left) {\n        left = map.get(c) + 1;\n    }\n    map.put(c, right);\n    max = Math.max(max, right - left + 1);\n}\nreturn max;\n```\n\n**Time:** O(n) · **Space:** O(min(m, n)) where m is the charset size",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.hasNextLine() ? sc.nextLine() : \"\";\n        Solution sol = new Solution();\n        System.out.println(sol.lengthOfLongestSubstring(s));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "abcabcbb", "expectedOutput": "3", "label": "s=\"abcabcbb\"" },
+    { "stdin": "bbbbb", "expectedOutput": "1", "label": "s=\"bbbbb\"" }
+  ],
+  "hiddenTests": [
+    { "stdin": "pwwkew", "expectedOutput": "3" },
+    { "stdin": " ", "expectedOutput": "1" },
+    { "stdin": "", "expectedOutput": "0" }
+  ]
+}

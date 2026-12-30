@@ -1,0 +1,22 @@
+{
+  "id": "print-in-order",
+  "title": "Print in Order",
+  "difficulty": "Easy",
+  "category": "concurrency",
+  "tags": ["concurrency", "semaphore", "countdown-latch"],
+  "companies": [],
+  "template": "import java.util.concurrent.*;\n\nclass Foo {\n    public Foo() {\n        // initialize your synchronization primitives here\n    }\n\n    public void first(Runnable printFirst) throws InterruptedException {\n        // printFirst.run() outputs \"first\".\n        printFirst.run();\n    }\n\n    public void second(Runnable printSecond) throws InterruptedException {\n        // printSecond.run() outputs \"second\".\n        printSecond.run();\n    }\n\n    public void third(Runnable printThird) throws InterruptedException {\n        // printThird.run() outputs \"third\".\n        printThird.run();\n    }\n}",
+  "hints": [
+    "You need a way for second() to wait until first() has completed. A Semaphore initialized to 0 works: first() releases it, second() acquires it.",
+    "Use two Semaphores: one between first→second, one between second→third.",
+    "Semaphore s1 = new Semaphore(0); Semaphore s2 = new Semaphore(0). first() calls s1.release(); second() calls s1.acquire() then s2.release(); third() calls s2.acquire()."
+  ],
+  "editorial": "## Approach: Semaphore\n\nTwo semaphores, both initialized to 0 (blocked). `first()` signals the first; `second()` waits on the first and signals the second; `third()` waits on the second.\n\n```java\nSemaphore s1 = new Semaphore(0);\nSemaphore s2 = new Semaphore(0);\n\npublic void first(Runnable printFirst) throws InterruptedException {\n    printFirst.run();\n    s1.release();\n}\npublic void second(Runnable printSecond) throws InterruptedException {\n    s1.acquire();\n    printSecond.run();\n    s2.release();\n}\npublic void third(Runnable printThird) throws InterruptedException {\n    s2.acquire();\n    printThird.run();\n}\n```\n\n## Alternative: CountDownLatch\n\n```java\nCountDownLatch latch1 = new CountDownLatch(1);\nCountDownLatch latch2 = new CountDownLatch(1);\n// first() → latch1.countDown(); second() → latch1.await(), latch2.countDown(); ...\n```\n\n**Why Semaphore over volatile?** Semaphore/CDL do not spin-wait, saving CPU. `volatile` + busy-wait works but wastes a thread.",
+  "harness": "import java.util.concurrent.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        boolean reverse = new java.util.Scanner(System.in).nextInt() == 1;\n        Foo foo = new Foo();\n        StringBuilder sb = new StringBuilder();\n        Thread t1 = new Thread(() -> {\n            try { foo.first(() -> sb.append(\"first\")); } catch (Exception e) {}\n        });\n        Thread t2 = new Thread(() -> {\n            try { foo.second(() -> sb.append(\"second\")); } catch (Exception e) {}\n        });\n        Thread t3 = new Thread(() -> {\n            try { foo.third(() -> sb.append(\"third\")); } catch (Exception e) {}\n        });\n        if (reverse) { t3.start(); t2.start(); t1.start(); }\n        else { t2.start(); t1.start(); t3.start(); }\n        t1.join(); t2.join(); t3.join();\n        System.out.println(sb.toString());\n    }\n}",
+  "visibleTests": [
+    { "stdin": "1", "expectedOutput": "firstsecondthird", "label": "Threads started in reverse order" }
+  ],
+  "hiddenTests": [
+    { "stdin": "2", "expectedOutput": "firstsecondthird" }
+  ]
+}

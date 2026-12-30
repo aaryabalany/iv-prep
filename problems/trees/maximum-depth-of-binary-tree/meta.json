@@ -1,0 +1,24 @@
+{
+  "id": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "Easy",
+  "category": "trees",
+  "tags": ["tree", "dfs", "bfs", "binary-tree"],
+  "companies": [],
+  "template": "class TreeNode {\n    int val;\n    TreeNode left, right;\n    TreeNode(int val) { this.val = val; }\n}\n\nclass Solution {\n    public int maxDepth(TreeNode root) {\n        // your code here\n    }\n}",
+  "hints": [
+    "Think recursively: the depth of a tree is 1 + the max depth of its subtrees.",
+    "Base case: a null node has depth 0.",
+    "Return 1 + Math.max(maxDepth(root.left), maxDepth(root.right))."
+  ],
+  "editorial": "## Approach: Recursive DFS\n\nThe depth of a tree is 1 plus the max depth of its left and right subtrees. Base case is null → 0.\n\n```java\nif (root == null) return 0;\nreturn 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n```\n\n## Approach: Iterative BFS (level-order)\n\nCount levels using a queue.\n\n```java\nif (root == null) return 0;\nQueue<TreeNode> q = new LinkedList<>();\nq.offer(root);\nint depth = 0;\nwhile (!q.isEmpty()) {\n    int size = q.size();\n    depth++;\n    for (int i = 0; i < size; i++) {\n        TreeNode node = q.poll();\n        if (node.left != null) q.offer(node.left);\n        if (node.right != null) q.offer(node.right);\n    }\n}\nreturn depth;\n```\n\n**Time:** O(n) · **Space:** O(h) DFS, O(w) BFS where w is max width",
+  "harness": "import java.util.*;\npublic class Main {\n    static TreeNode buildTree(String[] vals) {\n        TreeNode root = new TreeNode(Integer.parseInt(vals[0]));\n        Queue<TreeNode> pending = new ArrayDeque<>();\n        pending.add(root);\n        int i = 1;\n        while (!pending.isEmpty() && i < vals.length) {\n            TreeNode node = pending.remove();\n            String left = vals[i++].trim();\n            if (!left.equals(\"null\")) {\n                node.left = new TreeNode(Integer.parseInt(left));\n                pending.add(node.left);\n            }\n            if (i == vals.length) break;\n            String right = vals[i++].trim();\n            if (!right.equals(\"null\")) {\n                node.right = new TreeNode(Integer.parseInt(right));\n                pending.add(node.right);\n            }\n        }\n        return root;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String line = sc.nextLine().trim();\n        if (line.equals(\"[]\")) { System.out.println(0); return; }\n        String[] vals = line.replaceAll(\"[\\\\[\\\\]]\", \"\").split(\",\");\n        TreeNode root = buildTree(vals);\n        Solution sol = new Solution();\n        System.out.println(sol.maxDepth(root));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "[3,9,20,null,null,15,7]", "expectedOutput": "3", "label": "Balanced tree depth 3" },
+    { "stdin": "[1,null,2]", "expectedOutput": "2", "label": "Right-skewed depth 2" }
+  ],
+  "hiddenTests": [
+    { "stdin": "[]", "expectedOutput": "0" },
+    { "stdin": "[1]", "expectedOutput": "1" }
+  ]
+}

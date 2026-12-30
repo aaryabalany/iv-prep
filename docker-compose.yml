@@ -1,0 +1,18 @@
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston
+    platform: linux/amd64
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "127.0.0.1:2000:2000"
+    volumes:
+      - ./piston/packages:/piston/packages
+    tmpfs:
+      - /tmp
+      - /piston/jobs
+    environment:
+      - PISTON_LOG_LEVEL=INFO
+      # Java source mode compiles and runs in the same stage under amd64 emulation.
+      - PISTON_RUN_TIMEOUT=10000
+      - PISTON_RUN_CPU_TIME=10000

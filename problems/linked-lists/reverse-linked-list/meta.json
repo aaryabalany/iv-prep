@@ -1,0 +1,24 @@
+{
+  "id": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "category": "linked-lists",
+  "tags": ["linked-list", "recursion"],
+  "companies": [],
+  "template": "class ListNode {\n    int val;\n    ListNode next;\n    ListNode(int val) { this.val = val; }\n}\n\nclass Solution {\n    public ListNode reverseList(ListNode head) {\n        // your code here\n    }\n}",
+  "hints": [
+    "You need to change the direction of each pointer. Try drawing it out with a 3-node list.",
+    "Use three pointers: prev (starts null), curr (starts at head), and next. At each step, save next, point curr.next to prev, then advance.",
+    "After the loop, prev will be pointing at the new head. Return prev."
+  ],
+  "editorial": "## Approach: Iterative\n\nWalk the list and reverse each pointer in-place.\n\n```java\nListNode prev = null, curr = head;\nwhile (curr != null) {\n    ListNode next = curr.next;\n    curr.next = prev;\n    prev = curr;\n    curr = next;\n}\nreturn prev;\n```\n\n## Approach: Recursive\n\n```java\nif (head == null || head.next == null) return head;\nListNode newHead = reverseList(head.next);\nhead.next.next = head;\nhead.next = null;\nreturn newHead;\n```\n\n**Time:** O(n) · **Space:** O(1) iterative, O(n) recursive",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ListNode dummy = new ListNode(0), tail = dummy;\n        for (int i = 0; i < n; i++) {\n            tail.next = new ListNode(sc.nextInt());\n            tail = tail.next;\n        }\n        Solution sol = new Solution();\n        ListNode result = sol.reverseList(dummy.next);\n        StringBuilder sb = new StringBuilder(\"[\");\n        while (result != null) {\n            sb.append(result.val);\n            if (result.next != null) sb.append(\",\");\n            result = result.next;\n        }\n        sb.append(\"]\");\n        System.out.println(sb);\n    }\n}",
+  "visibleTests": [
+    { "stdin": "5\n1 2 3 4 5", "expectedOutput": "[5,4,3,2,1]", "label": "head=[1,2,3,4,5]" },
+    { "stdin": "2\n1 2", "expectedOutput": "[2,1]", "label": "head=[1,2]" }
+  ],
+  "hiddenTests": [
+    { "stdin": "0", "expectedOutput": "[]" },
+    { "stdin": "1\n42", "expectedOutput": "[42]" }
+  ]
+}

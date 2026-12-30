@@ -1,0 +1,26 @@
+{
+  "id": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Easy",
+  "category": "stacks-queues",
+  "tags": ["string", "stack"],
+  "companies": [],
+  "template": "class Solution {\n    public boolean isValid(String s) {\n        // your code here\n    }\n}",
+  "hints": [
+    "A stack is the natural data structure here — push opening brackets, pop on closing brackets.",
+    "When you see a closing bracket, check if the top of the stack is the matching opening bracket.",
+    "The string is valid if and only if the stack is empty at the end."
+  ],
+  "editorial": "## Approach: Stack\n\nPush opening brackets onto the stack. On a closing bracket, check the top of the stack for a match — if it doesn't match or the stack is empty, return `false`.\n\n```java\nDeque<Character> stack = new ArrayDeque<>();\nfor (char c : s.toCharArray()) {\n    if (c == '(' || c == '[' || c == '{') {\n        stack.push(c);\n    } else {\n        if (stack.isEmpty()) return false;\n        char top = stack.pop();\n        if (c == ')' && top != '(') return false;\n        if (c == ']' && top != '[') return false;\n        if (c == '}' && top != '{') return false;\n    }\n}\nreturn stack.isEmpty();\n```\n\n**Time:** O(n) · **Space:** O(n)",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        Solution sol = new Solution();\n        System.out.println(sol.isValid(s));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "()", "expectedOutput": "true", "label": "s=\"()\"" },
+    { "stdin": "()[]{}", "expectedOutput": "true", "label": "s=\"()[]{}\"" },
+    { "stdin": "(]", "expectedOutput": "false", "label": "s=\"(]\"" }
+  ],
+  "hiddenTests": [
+    { "stdin": "([)]", "expectedOutput": "false" },
+    { "stdin": "{[]}", "expectedOutput": "true" },
+    { "stdin": "(", "expectedOutput": "false" }
+  ]
+}

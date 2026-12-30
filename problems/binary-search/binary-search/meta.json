@@ -1,0 +1,24 @@
+{
+  "id": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "Easy",
+  "category": "binary-search",
+  "tags": ["array", "binary-search"],
+  "companies": [],
+  "template": "class Solution {\n    public int search(int[] nums, int target) {\n        // your code here\n    }\n}",
+  "hints": [
+    "Maintain a search range with left and right pointers. At each step, check the midpoint.",
+    "If mid == target, return mid. If target < nums[mid], search the left half. If target > nums[mid], search the right half.",
+    "The loop condition is left <= right. If target is not found, return -1."
+  ],
+  "editorial": "## Approach: Binary Search\n\nClassic binary search. Key detail: compute mid as `left + (right - left) / 2` to avoid integer overflow.\n\n```java\nint left = 0, right = nums.length - 1;\nwhile (left <= right) {\n    int mid = left + (right - left) / 2;\n    if (nums[mid] == target) return mid;\n    if (nums[mid] < target) left = mid + 1;\n    else right = mid - 1;\n}\nreturn -1;\n```\n\n**Time:** O(log n) · **Space:** O(1)",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int target = sc.nextInt();\n        Solution sol = new Solution();\n        System.out.println(sol.search(nums, target));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "6\n-1 0 3 5 9 12\n9", "expectedOutput": "4", "label": "target=9 found at index 4" },
+    { "stdin": "6\n-1 0 3 5 9 12\n2", "expectedOutput": "-1", "label": "target=2 not found" }
+  ],
+  "hiddenTests": [
+    { "stdin": "1\n5\n5", "expectedOutput": "0" },
+    { "stdin": "3\n1 3 5\n1", "expectedOutput": "0" }
+  ]
+}

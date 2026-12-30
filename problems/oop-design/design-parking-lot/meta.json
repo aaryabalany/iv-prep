@@ -1,0 +1,29 @@
+{
+  "id": "design-parking-lot",
+  "title": "Design a Parking Lot",
+  "difficulty": "Medium",
+  "category": "oop-design",
+  "tags": ["oop", "design", "enum"],
+  "companies": [],
+  "template": "import java.util.*;\n\nenum VehicleSize { SMALL, MEDIUM, LARGE }\n\nclass ParkingLot {\n    public ParkingLot(int floors, int spotsPerFloor) {\n        // initialize\n    }\n\n    public String park(String vehicleSize) {\n        // return spot ID or \"FULL\"\n        return \"\";\n    }\n\n    public boolean leave(String spotId) {\n        // free the spot\n        return false;\n    }\n\n    public int available(String vehicleSize) {\n        // count available spots for given size\n        return 0;\n    }\n}",
+  "hints": [
+    "Model the domain: ParkingLot has Floors, each Floor has Spots, each Spot has a size and an occupied flag.",
+    "Use an enum for size (SMALL, MEDIUM, LARGE). Keep a Map<VehicleSize, Integer> for available counts — update on park/leave instead of scanning.",
+    "For park(), iterate floors then spots until you find a free spot of the matching size. Return the spot ID and mark it occupied."
+  ],
+  "editorial": "## Design\n\n```java\nenum VehicleSize { SMALL, MEDIUM, LARGE }\n\nclass Spot {\n    int floor, id;\n    VehicleSize size;\n    boolean occupied;\n    Spot(int floor, int id, VehicleSize size) { this.floor=floor; this.id=id; this.size=size; }\n    String spotId() { return \"F\"+floor+\"-S\"+id; }\n}\n\nclass ParkingLot {\n    List<List<Spot>> floors;\n    Map<VehicleSize, Integer> counts = new HashMap<>();\n\n    public ParkingLot(int numFloors, int spotsPerFloor) {\n        floors = new ArrayList<>();\n        int third = spotsPerFloor / 3;\n        for (int f = 1; f <= numFloors; f++) {\n            List<Spot> floor = new ArrayList<>();\n            for (int s = 1; s <= third; s++)    floor.add(new Spot(f, s, VehicleSize.SMALL));\n            for (int s = third+1; s <= 2*third; s++) floor.add(new Spot(f, s, VehicleSize.MEDIUM));\n            for (int s = 2*third+1; s <= spotsPerFloor; s++) floor.add(new Spot(f, s, VehicleSize.LARGE));\n            floors.add(floor);\n        }\n        counts.put(VehicleSize.SMALL,  numFloors * third);\n        counts.put(VehicleSize.MEDIUM, numFloors * third);\n        counts.put(VehicleSize.LARGE,  numFloors * third);\n    }\n\n    public String park(String size) {\n        VehicleSize vs = VehicleSize.valueOf(size.toUpperCase());\n        if (counts.get(vs) == 0) return \"FULL\";\n        for (List<Spot> floor : floors)\n            for (Spot s : floor)\n                if (s.size == vs && !s.occupied) {\n                    s.occupied = true;\n                    counts.merge(vs, -1, Integer::sum);\n                    return s.spotId();\n                }\n        return \"FULL\";\n    }\n\n    public boolean leave(String spotId) {\n        for (List<Spot> floor : floors) {\n            for (Spot spot : floor) {\n                if (!spot.spotId().equals(spotId)) continue;\n                if (!spot.occupied) return false;\n                spot.occupied = false;\n                counts.merge(spot.size, 1, Integer::sum);\n                return true;\n            }\n        }\n        return false;\n    }\n    public int available(String size) { return counts.get(VehicleSize.valueOf(size.toUpperCase())); }\n}\n```\n\n**Key design points:**\n- Enum prevents stringly-typed size comparisons\n- `counts` map makes `available()` O(1)\n- `Spot` encapsulates the spot ID format",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int floors = sc.nextInt(), spots = sc.nextInt();\n        ParkingLot lot = new ParkingLot(floors, spots);\n        int ops = sc.nextInt(); sc.nextLine();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < ops; i++) {\n            String line = sc.nextLine().trim();\n            String[] parts = line.split(\" \");\n            switch (parts[0]) {\n                case \"park\" -> sb.append(lot.park(parts[1])).append(\"\\n\");\n                case \"leave\" -> sb.append(lot.leave(parts[1])).append(\"\\n\");\n                case \"available\" -> sb.append(lot.available(parts[1])).append(\"\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}",
+  "visibleTests": [
+    {
+      "stdin": "2 6\n7\npark Small\npark Small\npark Small\navailable Small\nleave F1-S1\navailable Small\npark Large",
+      "expectedOutput": "F1-S1\nF1-S2\nF2-S1\n1\ntrue\n2\nF1-S5",
+      "label": "Basic park, leave, available"
+    }
+  ],
+  "hiddenTests": [
+    {
+      "stdin": "1 3\n8\npark Small\npark Medium\npark Large\nleave F1-S1\nleave F1-S1\nleave F1-S8\navailable Small\npark Small",
+      "expectedOutput": "F1-S1\nF1-S2\nF1-S3\ntrue\nfalse\nfalse\n1\nF1-S1"
+    }
+  ]
+}

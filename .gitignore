@@ -1,0 +1,24 @@
+.DS_Store
+.claude/
+.env*
+*.pem
+*.key
+*.log
+__pycache__/
+.venv/
+node_modules/
+tmp/
+piston/
+backend/target/
+backend/HELP.md
+frontend/.next/
+frontend/public/monaco/
+demo/dist/
+# Local starter files that are not part of the application
+frontend/AGENTS.md
+frontend/README.md
+frontend/public/file.svg
+frontend/public/globe.svg
+frontend/public/next.svg
+frontend/public/vercel.svg
+frontend/public/window.svg

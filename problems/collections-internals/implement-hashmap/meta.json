@@ -1,0 +1,29 @@
+{
+  "id": "implement-hashmap",
+  "title": "Design HashMap",
+  "difficulty": "Easy",
+  "category": "collections-internals",
+  "tags": ["array", "hash-table", "linked-list", "design"],
+  "companies": [],
+  "template": "class MyHashMap {\n    public MyHashMap() {\n        // initialize your data structure\n    }\n\n    public void put(int key, int value) {\n        // insert or update\n    }\n\n    public int get(int key) {\n        // return value or -1\n        return -1;\n    }\n\n    public void remove(int key) {\n        // remove entry\n    }\n}",
+  "hints": [
+    "Use an array of buckets. Map a key to a bucket via: index = key % bucketCount.",
+    "Each bucket is a LinkedList of (key, value) pairs to handle collisions (separate chaining).",
+    "For get/put/remove, compute the bucket index, then walk the chain looking for a matching key."
+  ],
+  "editorial": "## Approach: Separate Chaining\n\n```java\nprivate static final int SIZE = 1024;\nprivate LinkedList<int[]>[] buckets;\n\n@SuppressWarnings(\"unchecked\")\npublic MyHashMap() {\n    buckets = new LinkedList[SIZE];\n    for (int i = 0; i < SIZE; i++) buckets[i] = new LinkedList<>();\n}\n\nprivate int hash(int key) { return key % SIZE; }\n\npublic void put(int key, int value) {\n    int h = hash(key);\n    for (int[] pair : buckets[h])\n        if (pair[0] == key) { pair[1] = value; return; }\n    buckets[h].add(new int[]{key, value});\n}\n\npublic int get(int key) {\n    for (int[] pair : buckets[hash(key)])\n        if (pair[0] == key) return pair[1];\n    return -1;\n}\n\npublic void remove(int key) {\n    buckets[hash(key)].removeIf(p -> p[0] == key);\n}\n```\n\n**Why SIZE=1024?** Powers of 2 make the modulo cheap (bit mask). Java's HashMap uses 16 initially and doubles on 75% load factor.\n\n**Time:** O(n/k) average per op where k = bucket count, O(n) worst (all keys collide).",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        MyHashMap map = new MyHashMap();\n        int ops = sc.nextInt(); sc.nextLine();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < ops; i++) {\n            String line = sc.nextLine().trim();\n            String[] parts = line.split(\" \");\n            switch (parts[0]) {\n                case \"put\" -> map.put(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));\n                case \"get\" -> sb.append(map.get(Integer.parseInt(parts[1]))).append(\"\\n\");\n                case \"remove\" -> map.remove(Integer.parseInt(parts[1]));\n            }\n        }\n        System.out.print(sb);\n    }\n}",
+  "visibleTests": [
+    {
+      "stdin": "8\nput 1 1\nput 2 2\nget 1\nget 3\nput 2 1\nget 2\nremove 2\nget 2",
+      "expectedOutput": "1\n-1\n1\n-1",
+      "label": "Basic put/get/remove"
+    }
+  ],
+  "hiddenTests": [
+    {
+      "stdin": "3\nput 0 0\nget 0\nget 1",
+      "expectedOutput": "0\n-1"
+    }
+  ]
+}

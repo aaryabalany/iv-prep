@@ -1,0 +1,24 @@
+{
+  "id": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "category": "two-pointers",
+  "tags": ["two-pointers", "string"],
+  "companies": [],
+  "template": "class Solution {\n    public boolean isPalindrome(String s) {\n        // your code here\n    }\n}",
+  "hints": [
+    "Use two pointers: one starting at the beginning, one at the end.",
+    "Skip non-alphanumeric characters by advancing the pointer without comparing.",
+    "Compare characters case-insensitively. Move both pointers inward if they match; return false immediately if they don't."
+  ],
+  "editorial": "## Approach: Two Pointers\n\nPlace a left pointer at index 0 and a right pointer at `s.length() - 1`. Skip non-alphanumeric characters on both sides. Compare the characters (case-insensitive) — if they differ, return `false`. Otherwise move both pointers inward.\n\n```java\nint l = 0, r = s.length() - 1;\nwhile (l < r) {\n    while (l < r && !Character.isLetterOrDigit(s.charAt(l))) l++;\n    while (l < r && !Character.isLetterOrDigit(s.charAt(r))) r--;\n    if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r)))\n        return false;\n    l++; r--;\n}\nreturn true;\n```\n\n**Time:** O(n) · **Space:** O(1)",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        Solution sol = new Solution();\n        System.out.println(sol.isPalindrome(s));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "A man, a plan, a canal: Panama", "expectedOutput": "true", "label": "Classic palindrome" },
+    { "stdin": "race a car", "expectedOutput": "false", "label": "Not a palindrome" }
+  ],
+  "hiddenTests": [
+    { "stdin": " ", "expectedOutput": "true" },
+    { "stdin": "0P", "expectedOutput": "false" }
+  ]
+}

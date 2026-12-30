@@ -1,0 +1,24 @@
+{
+  "id": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "category": "arrays-strings",
+  "tags": ["array", "hash-table"],
+  "companies": [],
+  "template": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // your code here\n    }\n}",
+  "hints": [
+    "Think about using a data structure that gives O(1) average-case lookups.",
+    "A HashMap can store each number and its index as you iterate through the array.",
+    "For each element x, check if (target - x) already exists in your map. If it does, you found your answer."
+  ],
+  "editorial": "## Approach: HashMap\n\nIterate through the array once. For each element `nums[i]`, compute the complement `target - nums[i]`. If the complement is already in the map, return `[map.get(complement), i]`. Otherwise, store `nums[i] -> i` in the map.\n\n```java\nMap<Integer, Integer> map = new HashMap<>();\nfor (int i = 0; i < nums.length; i++) {\n    int complement = target - nums[i];\n    if (map.containsKey(complement)) {\n        return new int[]{ map.get(complement), i };\n    }\n    map.put(nums[i], i);\n}\n```\n\n**Time:** O(n) · **Space:** O(n)",
+  "harness": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] nums = new int[n];\n        for (int i = 0; i < n; i++) nums[i] = sc.nextInt();\n        int target = sc.nextInt();\n        Solution sol = new Solution();\n        int[] result = sol.twoSum(nums, target);\n        Arrays.sort(result);\n        System.out.println(Arrays.toString(result));\n    }\n}",
+  "visibleTests": [
+    { "stdin": "4\n2 7 11 15\n9", "expectedOutput": "[0, 1]", "label": "nums=[2,7,11,15], target=9" },
+    { "stdin": "3\n3 2 4\n6", "expectedOutput": "[1, 2]", "label": "nums=[3,2,4], target=6" }
+  ],
+  "hiddenTests": [
+    { "stdin": "2\n3 3\n6", "expectedOutput": "[0, 1]" },
+    { "stdin": "5\n1 2 3 4 5\n9", "expectedOutput": "[3, 4]" }
+  ]
+}

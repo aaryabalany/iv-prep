@@ -1,0 +1,20 @@
+{
+  "id": "gc-roots-and-reachability",
+  "title": "GC Roots and Reachability",
+  "difficulty": "Medium",
+  "category": "jvm-gc",
+  "tags": ["jvm", "gc", "memory", "concept"],
+  "companies": [],
+  "template": "// This is a concept problem — no code to submit.\n// Read the description, then write your answers in the Notes panel.\n// Use the editorial to check your understanding.\nclass Solution {\n    // nothing to implement\n}",
+  "hints": [
+    "GC roots are the starting points for reachability analysis — anything not reachable from a root is eligible for collection.",
+    "Young generation uses a copying collector (Eden → Survivor). Old generation uses mark-sweep-compact. G1 divides the heap into equal-sized regions.",
+    "A memory leak in Java means strong references prevent GC from collecting objects you no longer need. Static collections are the classic culprit."
+  ],
+  "editorial": "## GC Roots\nActive thread stacks, static fields, JNI references, active Java threads, system classloader.\n\n## GC Generations\n- **Minor GC**: Eden + Survivor (Young Gen). Objects that survive enough Minor GCs are promoted to Old Gen.\n- **Major GC**: Old Gen only.\n- **Full GC**: Entire heap. Triggered when Old Gen fills up or explicit `System.gc()` call.\n\n## Collectors\n| Collector | Threads | Pause | Default? |\n|---|---|---|---|\n| Serial | 1 | STW | Small heaps |\n| Parallel | Many | STW | Java 8 default |\n| CMS | Concurrent | Short pauses | Deprecated |\n| G1 | Concurrent | Predictable pauses | Java 9+ default |\n| ZGC/Shenandoah | Concurrent | <1ms | Opt-in |\n\n## Memory Leaks\nJava can leak memory via strong references in long-lived structures. Use `WeakHashMap` or bounded caches. Profile with JVisualVM or async-profiler.",
+  "harness": "public class Main {\n    public static void main(String[] args) {\n        // Concept problem — no execution needed.\n        // This just verifies the harness compiles.\n        System.out.println(\"concept\");\n    }\n}",
+  "visibleTests": [
+    { "stdin": "", "expectedOutput": "concept", "label": "Concept problem (always passes)" }
+  ],
+  "hiddenTests": []
+}
