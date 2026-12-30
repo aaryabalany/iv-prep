@@ -1,6 +1,6 @@
 # IV Prep
 
-[**Try the live Java editor →**](https://aaryabalany.github.io/iv-prep/) · [Binary Search](https://aaryabalany.github.io/iv-prep/#binary-search) · [Design a Parking Lot](https://aaryabalany.github.io/iv-prep/#design-parking-lot)
+[**Try the live Java editor →**](https://iv-prep.square-brace-7160.chatgpt.site/) · [Binary Search](https://iv-prep.square-brace-7160.chatgpt.site/#binary-search) · [Design a Parking Lot](https://iv-prep.square-brace-7160.chatgpt.site/#design-parking-lot)
 
 IV Prep is a Java interview practice app. Write code, run it against test cases, and compare your approach with a worked solution. Notes and progress stay in your browser.
 
@@ -10,7 +10,7 @@ IV Prep is a Java interview practice app. Write code, run it against test cases,
 2. Change `target - nums[i]` to `target + nums[i]` and run again. Click a failing case to compare the expected and actual outputs.
 3. Use the reset arrow to restore the example or switch to **Your code** to start from the method signature. Running an example doesn't count toward your progress.
 
-[![IV Prep showing Two Sum, an interactive array, the Java editor and all four cases passing](demo/workspace.png)](https://aaryabalany.github.io/iv-prep/)
+[![IV Prep showing Two Sum, an interactive array, the Java editor and all four cases passing](demo/workspace.png)](https://iv-prep.square-brace-7160.chatgpt.site/)
 
 ## How it works
 
@@ -38,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-Open [the preview](http://127.0.0.1:4173/). The static site in `demo/dist` is published at the root of the `gh-pages` branch. The [browser toolchain](https://github.com/live-codes/java) bundles OpenJDK javac and TeaVM. See [third-party notices and source details](https://aaryabalany.github.io/iv-prep/java/THIRD-PARTY-NOTICES.md) and [frontend credits](https://aaryabalany.github.io/iv-prep/credits.txt).
+Open [the preview](http://127.0.0.1:4173/). The live demo uses the static files in `demo/dist`. A copy of the build is on the `gh-pages` branch. The [browser toolchain](https://github.com/live-codes/java) bundles OpenJDK javac and TeaVM. See [third-party notices and source details](https://iv-prep.square-brace-7160.chatgpt.site/java/THIRD-PARTY-NOTICES.md) and [frontend credits](https://iv-prep.square-brace-7160.chatgpt.site/credits.txt).
 
 ### Full local app
 

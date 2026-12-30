@@ -1,4 +1,4 @@
-"""Run against the preview or a Pages URL using a fresh, signed-out browser."""
+"""Run against the preview or a public demo URL using a fresh, signed-out browser."""
 import sys
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
@@ -12,8 +12,21 @@ with sync_playwright() as playwright:
     failures = []
     page.on('pageerror', lambda err: failures.append(str(err)))
     def ensure_static(request):
-        if request.method != 'GET' or urlsplit(request.url).netloc != urlsplit(base).netloc:
-            failures.append((request.method, request.url))
+        path = urlsplit(request.url)
+        origin = urlsplit(base)
+        if (path.scheme, path.netloc) != (origin.scheme, origin.netloc):
+            failures.append(('unexpected origin', path.netloc))
+            return
+        # The public host injects its own same-origin browser challenge.
+        # No application request may POST a submission or a note.
+        if (request.method == 'POST' and origin.hostname == 'iv-prep.square-brace-7160.chatgpt.site'
+                and path.path.startswith('/cdn-cgi/challenge-platform/')
+                and '/jsd/oneshot/' in path.path):
+            data = request.post_data_buffer or b''
+            if any(marker in data for marker in (b'class Solution', b'Recheck the duplicate case', b'twoSum(')):
+                failures.append('User content in challenge request')
+        elif request.method != 'GET':
+            failures.append((request.method, path.path))
     page.on('request', ensure_static)
     page.goto(base)
     page.set_default_timeout(12000)
